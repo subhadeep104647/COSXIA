@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ShieldCheck, Code2, Github, Search, Sparkles, AlertTriangle, CheckCircle2, Upload, Send, Loader2, GitBranch, ArrowLeft, RefreshCw, Lock, Globe, FolderGit2, } from "lucide-react";
+import { ShieldCheck, Code2, Github, Search, Sparkles, AlertTriangle, CheckCircle2, Upload, Send, Loader2, GitBranch, ArrowLeft, RefreshCw, Lock, Globe, FolderGit2, Bug, Activity, FileCode2, Info, ChevronDown, } from "lucide-react";
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:8000";
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 const NewChat = () => {
 
@@ -14,6 +14,18 @@ const NewChat = () => {
   // MANUAL CODE
   
   const [code, setCode] = useState("");
+  const [language, setLanguage] = useState("cpp");
+
+  const detectLanguage = (filename = "") => {
+    const extension = filename.split(".").pop()?.toLowerCase();
+    const languageMap = {
+      js: "javascript", jsx: "javascript", ts: "typescript", tsx: "typescript",
+      py: "python", java: "java", cpp: "cpp", cc: "cpp", cxx: "cpp",
+      c: "c", h: "c", hpp: "cpp", php: "php", go: "go",
+      rb: "ruby", sql: "sql"
+    };
+    return languageMap[extension] || "unknown";
+  };
 
   // GITHUB
   
@@ -135,24 +147,21 @@ const NewChat = () => {
 
   // ANALYZE
  
+  // ANALYZE
   const handleAnalyze = async () => {
     setError("");
     setResult(null);
 
-    // Manual validation
-
     if (mode === "manual" && !code.trim()) {
-      setError(
-        "Please enter some code before starting the analysis."
-      );
+      setError("Please enter some code before starting the analysis.");
       return;
     }
 
-    // GitHub validation
-
-    if (mode === "github" && !selectedRepo) {
+    // The current NOVA ML endpoint accepts source code only.
+    // GitHub repository analysis needs a separate backend implementation.
+    if (mode === "github") {
       setError(
-        "Please select a GitHub repository first."
+        "GitHub repository analysis is not connected to the current NOVA ML endpoint yet. Use Manual Code for now, or add a backend route that fetches and analyzes repository files."
       );
       return;
     }
@@ -160,57 +169,31 @@ const NewChat = () => {
     setLoading(true);
 
     try {
-      const payload =
-        mode === "manual"
-          ? {
-              source: "manual",
-              code,
-            }
-          : {
-              source: "github",
-              repository: selectedRepo.fullName,
-              repoId: selectedRepo.id,
-              branch: selectedBranch,
-            };
+      const response = await fetch(`${API_URL}/api/analyze`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          code: code.trim(),
+          language,
+        }),
+      });
 
-      const response = await fetch(
-        `${API_URL}/api/analyze`,
-        {
-          method: "POST",
-          credentials: "include",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(payload),
-        }
-      );
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        let message =
-          "Unable to analyze the code.";
-
-        try {
-          const errorData =
-            await response.json();
-
-          message =
-            errorData.message ||
-            errorData.detail ||
-            message;
-        } catch {
-          // Ignore JSON parsing error
-        }
-
-        throw new Error(message);
+        throw new Error(
+          data.detail || data.error || data.message ||
+          `Analysis request failed (${response.status}).`
+        );
       }
-
-      const data = await response.json();
 
       setResult(data);
     } catch (err) {
       setError(
         err.message ||
-          "Backend connection failed. Please check your backend server."
+          "Backend connection failed. Check that FastAPI is running."
       );
     } finally {
       setLoading(false);
@@ -250,7 +233,7 @@ const NewChat = () => {
           className=" flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 ">
           <div>
             <div className="flex items-center gap-2">
-              <h1 className=" text-xl sm:text-2xl font-semibold tracking-tight "> COSXIA Security Analysis </h1>
+              <h1 className=" text-xl sm:text-2xl font-semibold tracking-tight "> COSXIA Security Analysisis </h1>
             </div>
 
             <p className=" text-xs sm:text-sm text-gray-500 mt-1 ">
@@ -336,7 +319,28 @@ function login(username, password) {
                   className=" w-full min-h-[430px] resize-none bg-gray-50 border border-gray-200 rounded-xl p-4 text-sm text-gray-500 font-mono leading-6 outline-none placeholder:text-gray-500 focus:border-purple-500/30 transition "/>
 
                 {/* MANUAL ACTIONS */}
-                <div className=" mt-3 flex items-center justify-between gap-3 ">
+                <div className=" mt-3 flex flex-wrap items-center justify-between gap-3 ">
+
+                  <label className="flex items-center gap-2 text-xs text-gray-500">
+                    Language
+                    <select
+                      value={language}
+                      onChange={(e) => setLanguage(e.target.value)}
+                      className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs text-gray-700 outline-none focus:border-purple-400"
+                    >
+                      <option value="cpp">C++</option>
+                      <option value="c">C</option>
+                      <option value="java">Java</option>
+                      <option value="python">Python</option>
+                      <option value="javascript">JavaScript</option>
+                      <option value="typescript">TypeScript</option>
+                      <option value="php">PHP</option>
+                      <option value="go">Go</option>
+                      <option value="ruby">Ruby</option>
+                      <option value="sql">SQL</option>
+                      <option value="unknown">Other / Unknown</option>
+                    </select>
+                  </label>
 
                   {/* UPLOAD */}
                   <label className=" cursor-pointer flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 bg-white text-xs text-gray-500 hover:text-gray-500 hover:bg-white/[0.05] transition " >
@@ -346,6 +350,7 @@ function login(username, password) {
                         const file =
                           e.target.files?.[0];
                         if (!file) return;
+                        setLanguage(detectLanguage(file.name));
                         const reader =
                           new FileReader();
                         reader.onload = (event) => {
@@ -546,7 +551,7 @@ function login(username, password) {
             <div className=" h-12 px-4 flex items-center justify-between border-b border-gray-200 ">
               <div className="flex items-center gap-2">
                 <Sparkles size={15} className="text-purple-400" />
-                <span className="text-xs text-gray-500"> Security Analys </span>
+                <span className="text-xs text-gray-500"> Security Analysis </span>
               </div>
 
               {result && (
@@ -602,77 +607,216 @@ function login(username, password) {
                 </div>
               )}
 
-            {/* RESULT */}
+            {/* DETAILED ANALYSIS RESULT */}
             {!loading && result && (
               <div className="p-4 space-y-4">
-
-                {/* SUMMARY */}
-                <div className=" rounded-xl border border-gray-200 bg-gray-50 p-4">
-                  <div className=" flex items-center justify-between gap-3 mb-3">
-                    <span className="text-xs text-gray-500"> Security Summary </span>
-                    {result.riskLevel && (
-                      <span className={` px-2.5 py-1 rounded-md text-[10px] font-medium
-                          ${ result.riskLevel .toLowerCase() === "high"
-                              ? ` bg-red-500/10 text-red-400 border border-red-500/20`
-                              : result.riskLevel .toLowerCase() === "medium"
-                              ? ` bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 `
-                              : ` bg-emerald-500/10 text-green-400 border border-emerald-500/20`}`}> {result.riskLevel} </span>
-                    )}
+                {/* ANALYSIS OVERVIEW */}
+                <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <ShieldCheck size={16} className="text-purple-600" />
+                      <h3 className="text-sm font-semibold text-gray-900">Code Analysis Overview</h3>
+                    </div>
+                    <span className="rounded-full bg-purple-50 px-2.5 py-1 text-[10px] font-semibold text-purple-700">
+                      {result.language || "Source code"}
+                    </span>
                   </div>
-                  <p className=" text-sm text-gray-500 leading-6"> {result.summary || "Analysis completed successfully."} </p>
+
+                  <div className="mt-4 space-y-2.5 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Code Sections</span>
+                      <strong className="text-gray-900">{result.codeSections?.length ?? "—"}</strong>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Bugs Detected</span>
+                      <strong className="text-gray-900">{result.metrics?.bugsDetected ?? (Array.isArray(result.findings) ? result.findings.length : "—")}</strong>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Critical Bugs</span>
+                      <strong className="text-red-600">{result.metrics?.criticalBugs ?? "—"}</strong>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Logic Bugs</span>
+                      <strong className="text-amber-600">{result.metrics?.logicBugs ?? "—"}</strong>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Compilation Checks</span>
+                      <strong className="text-gray-900">{result.metrics?.compilationIssues ?? "—"}</strong>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Security Findings</span>
+                      <strong className="text-red-600">{result.metrics?.securityFindings ?? "—"}</strong>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Code Execution</span>
+                      <span className="rounded-md border border-gray-200 px-2 py-1 text-[10px] text-gray-500">
+                        {result.executionStatus || "Not run"}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Model Confidence</span>
+                      <strong className="text-gray-900">
+                        {result.confidence !== undefined ? `${result.confidence}%` : "Not available"}
+                      </strong>
+                    </div>
+                  </div>
+
+                  {Array.isArray(result.codeSections) && result.codeSections.length > 0 && (
+                    <div className="mt-4 border-t border-gray-100 pt-3">
+                      <p className="mb-2 text-[11px] font-semibold text-gray-700">Detected Code Sections</p>
+                      <div className="flex flex-wrap gap-2">
+                        {result.codeSections.map((section, index) => (
+                          <span key={`${section.name}-${index}`} className="rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-[10px] text-gray-600">
+                            {section.name}
+                            {section.lines?.length ? ` · ${section.lines.length} lines` : ""}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
-                {/* VULNERABILITIES */}
-                {Array.isArray(
-                  result.vulnerabilities
-                ) &&
-                  result.vulnerabilities.map(
-                    (item, index) => (
-                      <div key={index} className=" rounded-xl border border-gray-200 bg-gray-50 p-4">
-                        <div className=" flex items-start justify-between gap-3">
-                          <div>
-                            <h4 className="text-sm text-gray-800"> {item.title || "Security Vulnerability"} </h4>
-                            {item.line && ( <p className=" text-[10px] text-gray-400 mt-1 "> Line {item.line} </p> )}
-                          </div>
-                          <span className=" text-[10px] text-red-40 bg-red-500/10 border border-red-500/20 px-2 py-1 rounded-md whitespace-nowrap"> {item.severity || "Unknown"} </span>
-                        </div>
+                {/* MODEL PREDICTION */}
+                {(result.prediction_label !== undefined || result.prediction !== undefined) && (
+                  <div className={`rounded-xl border p-4 ${
+                    result.prediction_label === "Vulnerable" || Number(result.prediction) === 1
+                      ? "border-red-200 bg-red-50/70"
+                      : "border-emerald-200 bg-emerald-50/60"
+                  }`}>
+                    <p className="text-xs font-semibold text-gray-800">ML Model Prediction</p>
+                    <p className={`mt-2 text-sm font-semibold ${
+                      result.prediction_label === "Vulnerable" || Number(result.prediction) === 1
+                        ? "text-red-700"
+                        : "text-emerald-700"
+                    }`}>
+                      {result.prediction_label || (Number(result.prediction) === 1 ? "Vulnerable" : "Safe")}
+                    </p>
+                    {result.model && <p className="mt-1 text-[11px] text-gray-500">Model: {result.model}</p>}
+                    {result.vulnerability_probability !== undefined && (
+                      <p className="mt-1 text-[11px] text-gray-600">
+                        Vulnerability probability: {(Number(result.vulnerability_probability) * 100).toFixed(1)}%
+                      </p>
+                    )}
+                    {result.decision_score !== undefined && (
+                      <p className="mt-1 text-[11px] text-gray-600">
+                        SVM decision score: {Number(result.decision_score).toFixed(4)} (not a probability)
+                      </p>
+                    )}
+                    {result.code_lines !== undefined && (
+                      <p className="mt-1 text-[11px] text-gray-500">{result.code_lines} source-code line(s) analyzed</p>
+                    )}
+                  </div>
+                )}
 
-                        {item.description && ( <p className=" text-xs text-gray-500 leading-5 mt-3"> {item.description} </p> )}
-                        {item.recommendation && (
-                          <div className=" mt-3 p-3 rounded-lg bg-purple-500/[0.04] border border-purple-500/10">
-                            <p className=" text-[10px] text-purple-400 mb-1"> Recommendation </p>
-                            <p className=" text-xs text-gray-400 leading-5"> { item.recommendation } </p>
-                          </div>
-                        )}
-                      </div>
-                    )
-                  )}
+                {/* SUMMARY */}
+                {result.summary && (
+                  <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+                    <p className="text-xs font-semibold text-gray-800">Analysis Summary</p>
+                    <p className="mt-2 text-xs leading-5 text-gray-600">{result.summary}</p>
+                  </div>
+                )}
 
-                {/* SUGGESTED FIX */}
-                {result.suggestedFix && (
-                  <div className=" rounded-xl border border-emerald-500/10 bg-emerald-500/[0.03] p-4">
-                    <div className="flex items-center gap-2 mb-3">
-                      <CheckCircle2 size={15} className="text-emerald-400" />
-                      <span className="text-xs text-emerald-400"> Suggested Fix </span>
+                {/* LINE BY LINE FINDINGS */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Bug size={15} className="text-red-500" />
+                      <h3 className="text-xs font-semibold text-gray-900">Problems, Errors & Bugs</h3>
                     </div>
-                    <pre className=" text-xs text-gray-400 whitespace-pre-wrap overflow-x-auto font-mono leading-5"> {result.suggestedFix} </pre>
+                    <span className="text-[10px] text-gray-400">
+                      {Array.isArray(result.findings) ? `${result.findings.length} detailed finding(s)` : "Not provided by model"}
+                    </span>
+                  </div>
+
+                  {Array.isArray(result.findings) && result.findings.length > 0 ? (
+                    result.findings.map((item, index) => (
+                      <article key={`${item.line}-${index}`} className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+                        <div className="flex items-start justify-between gap-3 border-b border-gray-100 px-3 py-3">
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-gray-900">{item.title}</p>
+                            <p className="mt-1 text-[10px] text-gray-500">
+                              Line {item.line ?? "—"} · {item.category || "Code issue"}
+                            </p>
+                          </div>
+                          <span className={`shrink-0 rounded-md px-2 py-1 text-[9px] font-semibold ${
+                            item.severity === "Critical" || item.severity === "High"
+                              ? "bg-red-50 text-red-700"
+                              : item.severity === "Medium"
+                              ? "bg-amber-50 text-amber-700"
+                              : "bg-blue-50 text-blue-700"
+                          }`}>
+                            {item.severity || "Info"}
+                          </span>
+                        </div>
+                        <div className="space-y-3 p-3">
+                          {item.code && (
+                            <pre className="overflow-x-auto rounded-lg bg-gray-950 p-3 text-[10px] leading-5 text-rose-200">
+                              <code>{`${item.line ?? "?"}: ${item.code}`}</code>
+                            </pre>
+                          )}
+                          <div>
+                            <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">Explanation</p>
+                            <p className="mt-1 text-xs leading-5 text-gray-600">{item.explanation || item.description}</p>
+                          </div>
+                          {item.rootCause && (
+                            <div>
+                              <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">Root cause</p>
+                              <p className="mt-1 text-xs leading-5 text-gray-600">{item.rootCause}</p>
+                            </div>
+                          )}
+                          {item.impact && (
+                            <div>
+                              <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">Potential impact</p>
+                              <p className="mt-1 text-xs leading-5 text-gray-600">{item.impact}</p>
+                            </div>
+                          )}
+                          {item.recommendation && (
+                            <div className="rounded-lg border border-emerald-100 bg-emerald-50/60 p-3">
+                              <p className="text-[10px] font-semibold text-emerald-800">Recommended fix</p>
+                              <p className="mt-1 text-xs leading-5 text-emerald-900">{item.recommendation}</p>
+                            </div>
+                          )}
+                        </div>
+                      </article>
+                    ))
+                  ) : (
+                    <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-center">
+                      <Info size={20} className="mx-auto text-gray-400" />
+                      <p className="mt-2 text-xs font-medium text-gray-700">No line-level findings were returned</p>
+                      <p className="mt-1 text-[10px] leading-5 text-gray-500">
+                        The current backend returns a file-level Safe/Vulnerable prediction. It does not yet identify exact faulty lines, CWE categories, root causes, or fixes.
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {/* EXPLANATION / ROOT CAUSE AVAILABILITY */}
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {[
+                    ["Code Explanation", result.explanationAvailable],
+                    ["Root Cause Analysis", result.rootCauseAvailable],
+                    ["Impact Analysis", result.impactAvailable],
+                    ["Remediation Guidance", result.remediationAvailable],
+                  ].map(([label, available]) => (
+                    <div key={label} className="flex items-center justify-between rounded-lg border border-gray-200 px-3 py-2">
+                      <span className="text-[10px] text-gray-600">{label}</span>
+                      <span className={`text-[10px] font-medium ${available ? "text-emerald-600" : "text-gray-400"}`}>
+                        {available ? "Available" : "Not available"}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {result.correctedCode && (
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
+                    <p className="mb-2 text-xs font-semibold text-emerald-800">Suggested corrected code</p>
+                    <pre className="overflow-x-auto whitespace-pre-wrap text-[10px] leading-5 text-gray-700">{result.correctedCode}</pre>
                   </div>
                 )}
 
-                {/* SECURE CODE */}
-                {result.secureCode && (
-                  <div className=" rounded-xl border border-gray-200 bg-gray-50 p-4">
-                    <p className=" text-xs text-gray-500 mb-3"> Secure Code </p>
-                    <pre className=" text-xs text-gray-400 whitespace-pre-wrap overflow-x-auto font-mono leading-5"> {result.secureCode} </pre>
-                  </div>
-                )}
-
-                {/* PLAIN TEXT RESPONSE */}
-                {result.message && (
-                  <div className=" rounded-xl border border-gray-200 bg-gray-50 p-4">
-                    <p className=" text-xs text-gray-400 leading-6 whitespace-pre-wrap"> {result.message} </p>
-                  </div>
-                )}
+                <p className="text-[10px] leading-5 text-gray-400">
+                  Static checks are heuristic and may produce false positives or miss issues. Code execution is not performed. Review findings before applying fixes.
+                </p>
               </div>
             )}
           </motion.section>
