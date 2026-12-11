@@ -22,16 +22,27 @@ MIDDLEWARE = [
 ROOT_URLCONF = "config.urls"
 TEMPLATES = []
 WSGI_APPLICATION = "config.wsgi.application"
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.getenv("COSXIA_DB_NAME", "cosxia"),
-        "USER": os.getenv("COSXIA_DB_USER", "postgres"),
-        "PASSWORD": os.getenv("COSXIA_DB_PASSWORD", ""),
-        "HOST": os.getenv("COSXIA_DB_HOST", "127.0.0.1"),
-        "PORT": os.getenv("COSXIA_DB_PORT", "5432"),
+DB_ENGINE = os.getenv("COSXIA_DB_ENGINE", "postgres").lower()
+if DB_ENGINE == "sqlite":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
     }
-}
+elif DB_ENGINE == "postgres":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.getenv("COSXIA_DB_NAME", "cosxia"),
+            "USER": os.getenv("COSXIA_DB_USER", "postgres"),
+            "PASSWORD": os.getenv("COSXIA_DB_PASSWORD", ""),
+            "HOST": os.getenv("COSXIA_DB_HOST", "127.0.0.1"),
+            "PORT": os.getenv("COSXIA_DB_PORT", "5432"),
+        }
+    }
+else:
+    raise ValueError("COSXIA_DB_ENGINE must be 'postgres' or 'sqlite'.")
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 STATIC_URL = "static/"
 CORS_ALLOWED_ORIGINS = [

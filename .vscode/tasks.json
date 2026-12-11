@@ -1,0 +1,43 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "COSXIA Backend Dev Server",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"COSXIA\\backend\\manage.py",
+				"runserver",
+				"127.0.0.1:8000"
+			],
+			"options": {
+				"env": {
+					"COSXIA_DB_ENGINE": "sqlite"
+				}
+			},
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "COSXIA Frontend Dev Server",
+			"type": "shell",
+			"command": "npm.cmd",
+			"args": [
+				"--prefix",
+				"COSXIA",
+				"run",
+				"dev",
+				"--",
+				"--host",
+				"127.0.0.1"
+			],
+			"options": {
+				"env": {
+					"PATH": "C:\\Program Files\\nodejs;${env:PATH}"
+				}
+			},
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

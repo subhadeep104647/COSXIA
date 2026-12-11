@@ -1,0 +1,7 @@
+& "C:\Program Files\nodejs\npm.cmd" run dev
+
+
+python -m pip install -r requirements.txt
+
+
+python manage.py runserver 127.0.0.1:8000
