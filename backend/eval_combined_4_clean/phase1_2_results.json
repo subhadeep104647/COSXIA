@@ -1,0 +1,46 @@
+{
+  "dataset": "combined_4_datasets_clean",
+  "phase1_train_source_label_audit": {
+    "Data_3.csv": {
+      "total": 2793,
+      "label_0": 1405,
+      "label_1": 1388
+    },
+    "dataset.csv": {
+      "total": 2802,
+      "label_0": 1919,
+      "label_1": 883
+    },
+    "Data_4.csv": {
+      "total": 154,
+      "label_0": 77,
+      "label_1": 77
+    }
+  },
+  "phase2_model": "tagged_tfidf_struct_logreg_C1.0",
+  "best_val_threshold": 0.55,
+  "val_at_best_th": {
+    "accuracy_pct": 64.25,
+    "macro_f1_pct": 64.22,
+    "macro_recall_pct": 64.29,
+    "issue_1_f1_pct": 65.24,
+    "issue_1_recall_pct": 67.8,
+    "issue_1_precision_pct": 62.86
+  },
+  "test_at_best_th": {
+    "accuracy_pct": 62.38,
+    "macro_f1_pct": 62.25,
+    "macro_recall_pct": 62.26,
+    "issue_1_f1_pct": 64.45,
+    "issue_1_recall_pct": 65.97,
+    "issue_1_precision_pct": 63.0
+  },
+  "test_at_0_50": {
+    "accuracy_pct": 61.98,
+    "macro_f1_pct": 60.8,
+    "macro_recall_pct": 61.46,
+    "issue_1_f1_pct": 67.59,
+    "issue_1_recall_pct": 76.7,
+    "issue_1_precision_pct": 60.41
+  }
+}

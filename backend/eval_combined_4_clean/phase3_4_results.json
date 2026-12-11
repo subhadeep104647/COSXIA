@@ -1,0 +1,85 @@
+{
+  "best_candidate": "tagged_logreg_struct",
+  "candidates": [
+    {
+      "model": "tagged_logreg_struct",
+      "best_val_threshold": 0.55,
+      "val": {
+        "accuracy_pct": 64.25,
+        "macro_f1_pct": 64.22,
+        "macro_recall_pct": 64.29,
+        "issue_1_f1_pct": 65.24,
+        "issue_1_recall_pct": 67.8,
+        "issue_1_precision_pct": 62.86
+      },
+      "test": {
+        "accuracy_pct": 62.38,
+        "macro_f1_pct": 62.25,
+        "macro_recall_pct": 62.26,
+        "issue_1_f1_pct": 64.45,
+        "issue_1_recall_pct": 65.97,
+        "issue_1_precision_pct": 63.0
+      }
+    },
+    {
+      "model": "hgb_struct_svd",
+      "best_val_threshold": 0.42,
+      "val": {
+        "accuracy_pct": 62.56,
+        "macro_f1_pct": 61.8,
+        "macro_recall_pct": 62.72,
+        "issue_1_f1_pct": 67.2,
+        "issue_1_recall_pct": 77.49,
+        "issue_1_precision_pct": 59.32
+      },
+      "test": {
+        "accuracy_pct": 63.33,
+        "macro_f1_pct": 62.56,
+        "macro_recall_pct": 62.92,
+        "issue_1_f1_pct": 67.93,
+        "issue_1_recall_pct": 75.13,
+        "issue_1_precision_pct": 61.99
+      }
+    },
+    {
+      "model": "blend_0.7_lr_0.3_hgb",
+      "best_val_threshold": 0.5,
+      "val": {
+        "accuracy_pct": 64.25,
+        "macro_f1_pct": 63.97,
+        "macro_recall_pct": 64.35,
+        "issue_1_f1_pct": 67.14,
+        "issue_1_recall_pct": 73.82,
+        "issue_1_precision_pct": 61.57
+      },
+      "test": {
+        "accuracy_pct": 63.33,
+        "macro_f1_pct": 62.7,
+        "macro_recall_pct": 62.96,
+        "issue_1_f1_pct": 67.54,
+        "issue_1_recall_pct": 73.82,
+        "issue_1_precision_pct": 62.25
+      }
+    },
+    {
+      "model": "blend_0.5_lora_0.5_lr",
+      "best_val_threshold": 0.4,
+      "val": {
+        "accuracy_pct": 50.52,
+        "macro_f1_pct": 33.56,
+        "macro_recall_pct": 50.0,
+        "issue_1_f1_pct": 0.0,
+        "issue_1_recall_pct": 0.0,
+        "issue_1_precision_pct": 0.0
+      },
+      "test": {
+        "accuracy_pct": 48.31,
+        "macro_f1_pct": 32.57,
+        "macro_recall_pct": 50.0,
+        "issue_1_f1_pct": 0.0,
+        "issue_1_recall_pct": 0.0,
+        "issue_1_precision_pct": 0.0
+      }
+    }
+  ]
+}

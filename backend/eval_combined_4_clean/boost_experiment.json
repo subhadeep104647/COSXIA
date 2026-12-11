@@ -1,0 +1,21 @@
+{
+  "dataset": "combined_4_datasets_clean",
+  "best_C": 1.0,
+  "best_threshold": 0.53,
+  "val": {
+    "accuracy_pct": 62.05,
+    "macro_f1_pct": 61.91,
+    "macro_recall_pct": 62.12,
+    "issue_1_f1_pct": 64.22,
+    "issue_1_recall_pct": 68.85,
+    "issue_1_precision_pct": 60.18
+  },
+  "test": {
+    "accuracy_pct": 60.89,
+    "macro_f1_pct": 60.33,
+    "macro_recall_pct": 60.56,
+    "issue_1_f1_pct": 65.05,
+    "issue_1_recall_pct": 70.42,
+    "issue_1_precision_pct": 60.45
+  }
+}

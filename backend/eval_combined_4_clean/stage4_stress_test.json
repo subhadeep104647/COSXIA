@@ -1,0 +1,92 @@
+{
+  "dataset": "combined_4_datasets_clean",
+  "d4_test_rows": 27,
+  "d4_paired_comparisons": [
+    {
+      "cve_or_group": "CVE-2026-41479",
+      "prob_issue_vuln": 41.84,
+      "prob_issue_fixed": 39.39,
+      "delta_vuln_minus_fixed_pct": 2.44,
+      "heuristic_line_hints_vuln": []
+    },
+    {
+      "cve_or_group": "CVE-2026-24844",
+      "prob_issue_vuln": 59.55,
+      "prob_issue_fixed": 58.09,
+      "delta_vuln_minus_fixed_pct": 1.46,
+      "heuristic_line_hints_vuln": [
+        47
+      ]
+    },
+    {
+      "cve_or_group": "CVE-2025-54119",
+      "prob_issue_vuln": 53.94,
+      "prob_issue_fixed": 46.5,
+      "delta_vuln_minus_fixed_pct": 7.44,
+      "heuristic_line_hints_vuln": []
+    },
+    {
+      "cve_or_group": "CVE-2025-46348",
+      "prob_issue_vuln": 64.67,
+      "prob_issue_fixed": 64.84,
+      "delta_vuln_minus_fixed_pct": -0.16,
+      "heuristic_line_hints_vuln": []
+    },
+    {
+      "cve_or_group": "CVE-2026-47708",
+      "prob_issue_vuln": 70.09,
+      "prob_issue_fixed": 62.21,
+      "delta_vuln_minus_fixed_pct": 7.88,
+      "heuristic_line_hints_vuln": [
+        25
+      ]
+    },
+    {
+      "cve_or_group": "CVE-2026-8462",
+      "prob_issue_vuln": 50.81,
+      "prob_issue_fixed": 47.92,
+      "delta_vuln_minus_fixed_pct": 2.89,
+      "heuristic_line_hints_vuln": []
+    },
+    {
+      "cve_or_group": "CVE-2026-22039",
+      "prob_issue_vuln": 59.31,
+      "prob_issue_fixed": 60.86,
+      "delta_vuln_minus_fixed_pct": -1.55,
+      "heuristic_line_hints_vuln": []
+    },
+    {
+      "cve_or_group": "CVE-2025-54068",
+      "prob_issue_vuln": 54.26,
+      "prob_issue_fixed": 53.97,
+      "delta_vuln_minus_fixed_pct": 0.3,
+      "heuristic_line_hints_vuln": []
+    }
+  ],
+  "realistic_code_snippets": [
+    {
+      "name": "command_injection_python",
+      "expected_issue": 1,
+      "pred_at_0_50": 0,
+      "prob_issue_pct": 45.86,
+      "heuristic_line_hints": [
+        4
+      ]
+    },
+    {
+      "name": "off_by_one_loop_python",
+      "expected_issue": 1,
+      "pred_at_0_50": 1,
+      "prob_issue_pct": 51.59,
+      "heuristic_line_hints": []
+    },
+    {
+      "name": "parameterized_query_and_safe_slice",
+      "expected_issue": 0,
+      "pred_at_0_50": 1,
+      "prob_issue_pct": 72.83,
+      "heuristic_line_hints": []
+    }
+  ],
+  "note": "heuristic_line_hints are regex sink candidates only, not exact runtime bug lines."
+}

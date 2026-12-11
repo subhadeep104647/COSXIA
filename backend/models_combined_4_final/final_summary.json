@@ -1,0 +1,26 @@
+{
+  "dataset": "combined_4_datasets_clean",
+  "model": "LogisticRegression(C=1.0, class_weight='balanced')",
+  "features": "word_1_2 (punct-aware, min_df=2, max_features=50000) + char_wb_3_5 (min_df=2, max_features=50000)",
+  "splits": {
+    "train": 5749,
+    "val": 772,
+    "test": 739
+  },
+  "val_metrics_pct": {
+    "accuracy_pct": 59.97,
+    "macro_f1_pct": 59.22,
+    "macro_recall_pct": 60.12,
+    "issue_1_precision_pct": 57.37,
+    "issue_1_recall_pct": 74.35,
+    "issue_1_f1_pct": 64.77
+  },
+  "test_metrics_pct": {
+    "accuracy_pct": 61.3,
+    "macro_f1_pct": 59.75,
+    "macro_recall_pct": 60.7,
+    "issue_1_precision_pct": 59.56,
+    "issue_1_recall_pct": 78.27,
+    "issue_1_f1_pct": 67.65
+  }
+}

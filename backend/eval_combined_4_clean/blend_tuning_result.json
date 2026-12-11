@@ -1,0 +1,21 @@
+{
+  "lora_weight": 1.0,
+  "struct_weight": 0.0,
+  "threshold": 0.57,
+  "val": {
+    "accuracy_pct": 63.08,
+    "macro_f1_pct": 63.06,
+    "macro_recall_pct": 63.07,
+    "issue_1_f1_pct": 62.25,
+    "issue_1_recall_pct": 61.52,
+    "issue_1_precision_pct": 63.0
+  },
+  "test": {
+    "accuracy_pct": 61.43,
+    "macro_f1_pct": 61.43,
+    "macro_recall_pct": 61.48,
+    "issue_1_f1_pct": 61.74,
+    "issue_1_recall_pct": 60.21,
+    "issue_1_precision_pct": 63.36
+  }
+}

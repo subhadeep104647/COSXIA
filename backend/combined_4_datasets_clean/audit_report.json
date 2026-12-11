@@ -1,0 +1,35 @@
+{
+  "train": {
+    "raw_rows": 5754,
+    "clean_rows": 5749,
+    "dropped_short_or_empty": 5,
+    "dropped_cross_split_duplicates": 0,
+    "by_source": {
+      "Data_3.csv": 2793,
+      "dataset.csv": 2802,
+      "Data_4.csv": 154
+    }
+  },
+  "val": {
+    "raw_rows": 1226,
+    "clean_rows": 772,
+    "dropped_short_or_empty": 0,
+    "dropped_cross_split_duplicates": 454,
+    "by_source": {
+      "Data_3.csv": 487,
+      "dataset.csv": 261,
+      "Data_4.csv": 24
+    }
+  },
+  "test": {
+    "raw_rows": 1228,
+    "clean_rows": 739,
+    "dropped_short_or_empty": 3,
+    "dropped_cross_split_duplicates": 486,
+    "by_source": {
+      "Data_3.csv": 458,
+      "dataset.csv": 254,
+      "Data_4.csv": 27
+    }
+  }
+}

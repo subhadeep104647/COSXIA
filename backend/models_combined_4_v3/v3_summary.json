@@ -1,0 +1,50 @@
+{
+  "dataset": "combined_4_datasets_clean",
+  "model_version": "v3 (0.7 * tagged_logreg_struct + 0.3 * hgb_struct_svd)",
+  "threshold": 0.5,
+  "val_metrics": {
+    "accuracy_pct": 64.25,
+    "macro_f1_pct": 63.97,
+    "macro_recall_pct": 64.35,
+    "issue_1_f1_pct": 67.14,
+    "issue_1_recall_pct": 73.82,
+    "issue_1_precision_pct": 61.57
+  },
+  "test_metrics": {
+    "accuracy_pct": 63.33,
+    "macro_f1_pct": 62.7,
+    "macro_recall_pct": 62.96,
+    "issue_1_f1_pct": 67.54,
+    "issue_1_recall_pct": 73.82,
+    "issue_1_precision_pct": 62.25
+  },
+  "test_by_source_dataset": {
+    "Data_3.csv": {
+      "n_test": 458,
+      "accuracy_pct": 50.0,
+      "macro_f1_pct": 49.42,
+      "macro_recall_pct": 50.26,
+      "issue_1_f1_pct": 54.83,
+      "issue_1_recall_pct": 62.05,
+      "issue_1_precision_pct": 49.12
+    },
+    "Data_4.csv": {
+      "n_test": 27,
+      "accuracy_pct": 81.48,
+      "macro_f1_pct": 80.52,
+      "macro_recall_pct": 80.77,
+      "issue_1_f1_pct": 84.85,
+      "issue_1_recall_pct": 100.0,
+      "issue_1_precision_pct": 73.68
+    },
+    "dataset.csv": {
+      "n_test": 254,
+      "accuracy_pct": 85.43,
+      "macro_f1_pct": 85.04,
+      "macro_recall_pct": 84.79,
+      "issue_1_f1_pct": 87.46,
+      "issue_1_recall_pct": 89.58,
+      "issue_1_precision_pct": 85.43
+    }
+  }
+}

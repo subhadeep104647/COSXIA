@@ -1,0 +1,35 @@
+{
+  "dataset": "combined_4_datasets_clean",
+  "frozen_baseline": {
+    "val": {
+      "accuracy_pct": 59.97,
+      "macro_f1_pct": 59.22,
+      "macro_recall_pct": 60.12,
+      "issue_1_f1_pct": 64.77,
+      "issue_1_recall_pct": 74.35
+    },
+    "test": {
+      "accuracy_pct": 61.3,
+      "macro_f1_pct": 59.75,
+      "macro_recall_pct": 60.7,
+      "issue_1_f1_pct": 67.65,
+      "issue_1_recall_pct": 78.27
+    }
+  },
+  "finetuned": {
+    "val": {
+      "accuracy_pct": 0.0,
+      "macro_f1_pct": 0.0,
+      "macro_recall_pct": 0.0,
+      "issue_1_f1_pct": 0.0,
+      "issue_1_recall_pct": 0.0
+    },
+    "test": {
+      "accuracy_pct": 0.0,
+      "macro_f1_pct": 0.0,
+      "macro_recall_pct": 0.0,
+      "issue_1_f1_pct": 0.0,
+      "issue_1_recall_pct": 0.0
+    }
+  }
+}
