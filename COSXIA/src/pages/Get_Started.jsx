@@ -1,20 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
-import {
-  Mail,
-  ArrowUpRight,
-  Code2,
-  Brain,
-  ShieldCheck,
-  Database,
-  Globe,
-  Github,
-} from "lucide-react";
+import { Mail, ArrowUpRight, Code2, Brain, ShieldCheck, Database, Globe, Github,} from "lucide-react";
 
 const developers = [
   {
     name: "Sanchari Ray",
-    role: "Frontend Developer",
+    role: "",
     contribution:
       "Designed and developed the NOVA frontend, user interface, responsive layouts, and interactive user experience.",
     email: "sanchariray71@gmail.com",
@@ -22,7 +13,7 @@ const developers = [
   },
   {
     name: "Subhadeep Biswas",
-    role: "AI / Backend Developer",
+    role: "Frontend Developer",
     contribution:
       "Worked on AI integration, backend architecture, vulnerability analysis, and system development.",
     email: "subhadeepbiswas205@gmail.com",
@@ -30,7 +21,7 @@ const developers = [
   },
   {
     name: "Spedorio",
-    role: "Security & Research",
+    role: "AI / Backend Developer / Database ",
     contribution:
       "Contributed to cybersecurity research, vulnerability analysis, security concepts, and project development.",
     email: "spedoriobusiness@gmail.com",
@@ -38,7 +29,7 @@ const developers = [
   },
   {
     name: "Jeet Chakraborty",
-    role: "Database & Backend",
+    role: "",
     contribution:
       "Contributed to database design, backend development, data management, and system integration.",
     email: "jeetchakrabortyx9@gmail.com",
@@ -46,7 +37,7 @@ const developers = [
   },
   {
     name: "Abir Sanyal",
-    role: "Web Developer",
+    role: "Research",
     contribution:
       "Contributed to web development, project implementation, testing, and overall application development.",
     email: "abirsanyal99@gmail.com",
@@ -58,25 +49,15 @@ const Get_Started = () => {
   return (
     <div className="min-h-screen w-full overflow-hidden bg-white text-black font-nova">
 
-      {/* =====================================================
-          BACKGROUND
-      ===================================================== */}
-
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-black/[0.025] blur-[140px]" />
         <div className="absolute -right-40 top-[35%] h-[500px] w-[500px] rounded-full bg-black/[0.025] blur-[140px]" />
       </div>
 
-      {/* =====================================================
-          MAIN
-      ===================================================== */}
-
+    
       <main className="relative z-10">
 
-        {/* =================================================
-            HERO
-        ================================================= */}
-
+        
         <section className="mx-auto max-w-[1500px] px-6 pb-20 pt-28 sm:px-10 lg:px-16">
 
           <motion.div
